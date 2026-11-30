@@ -13,8 +13,8 @@ Two items from two different groups (see the D4 guide's "The menu" tab).
 
 | Item   | Group   | Done when (in your words)       |
 | ------ | ------- | ------------------------------- |
-| _item_ | _group_ | _what you will be able to show_ |
-| _item_ | _group_ | _what you will be able to show_ |
+| Powerups | Systems | _what you will be able to show_ |
+| Sound as Code | Content | _what you will be able to show_ |
 
 ## Words we use
 
