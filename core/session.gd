@@ -6,6 +6,7 @@ extends RefCounted
 
 signal bonk
 signal eat
+signal background
 var board: Board
 var dragon: Dragon
 
@@ -21,6 +22,7 @@ func _init(grid_size: Vector2i) -> void:
 	dragon = Dragon.new(grid_size)
 	random.seed = 121
 	food_spawn()
+	background.emit()
 
 
 func food_spawn() -> void:
