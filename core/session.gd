@@ -4,6 +4,8 @@
 class_name Session
 extends RefCounted
 
+signal bonk
+signal eat
 var board: Board
 var dragon: Dragon
 
@@ -52,7 +54,7 @@ func tick() -> void:
 	dragon.tick()
 	var head: Vector2i = dragon.body[0]
 	if board.is_solid(head) or head in dragon.body.slice(1):
-		Sound.sound_bus.play_bonk()
+		bonk.emit()
 		game_over = true
 		dragon.body = prev_body
 		return
@@ -60,5 +62,5 @@ func tick() -> void:
 	if dragon.body[0] == food:
 		dragon.body.append(last_tail)
 		score += 1
-		Sound.sound_bus.play_eat()
+		eat.emit()
 		food_spawn()

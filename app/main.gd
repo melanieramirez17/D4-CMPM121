@@ -11,6 +11,7 @@ const DIRECTIONS := {
 	"ui_left": Vector2i.LEFT,
 	"ui_right": Vector2i.RIGHT,
 }
+const SOUND := preload("res://app/sound.gd")
 
 var session := Session.new(GRID)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
@@ -19,11 +20,13 @@ var food := MeshInstance3D.new()
 var score := Label.new()
 var camera := Camera3D.new()
 var _clock := 0.0
+var sound_bus = SOUND.new()
 
 
 func _ready() -> void:
-	var sound_bus = Sound.new()
+	
 	add_child(sound_bus)
+	_new_session()
 
 	meshes = Stage.load_kit()
 	_build_stage()
@@ -44,7 +47,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_R and session.game_over:
-			session = Session.new(GRID)
+			_new_session()
 			_draw_dragon()
 			_draw_food()
 			return
@@ -115,3 +118,8 @@ func _draw_food() -> void:
 
 func _center(cell: Vector2i) -> Vector3:
 	return Vector3(cell.x + 0.5, 0, cell.y + 0.5)
+
+func _new_session()->void:
+	session = Session.new(GRID)
+	session.bonk.connect(sound_bus.play_bonk)
+	session.eat.connect(sound_bus.play_eat)
