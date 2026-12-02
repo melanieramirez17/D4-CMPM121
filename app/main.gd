@@ -22,6 +22,9 @@ var _clock := 0.0
 
 
 func _ready() -> void:
+	var sound_bus = Sound.new()
+	add_child(sound_bus)
+
 	meshes = Stage.load_kit()
 	_build_stage()
 

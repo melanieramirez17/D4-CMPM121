@@ -6,7 +6,6 @@ extends RefCounted
 
 var board: Board
 var dragon: Dragon
-const SFX = preload("res://app/sfx.gd")
 
 var food: Vector2i = Vector2i(-1, -1)
 var score := 0
@@ -53,7 +52,7 @@ func tick() -> void:
 	dragon.tick()
 	var head: Vector2i = dragon.body[0]
 	if board.is_solid(head) or head in dragon.body.slice(1):
-		SFX.sound_bus.play_bonk()
+		Sound.sound_bus.play_bonk()
 		game_over = true
 		dragon.body = prev_body
 		return
@@ -61,5 +60,5 @@ func tick() -> void:
 	if dragon.body[0] == food:
 		dragon.body.append(last_tail)
 		score += 1
-		SFX.sound_bus.play_eat()
+		Sound.sound_bus.play_eat()
 		food_spawn()
