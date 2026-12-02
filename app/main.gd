@@ -5,13 +5,13 @@ extends Node3D
 const GRID := Vector2i(48, 48)  # your call: bigger grids make the dragon feel finer
 const TICK_SECONDS := 0.1
 const CAMERA_OFFSET := Vector3(0, 11, 7.5)  # above and behind the head
+const SOUND := preload("res://app/sound.gd")
 const DIRECTIONS := {
 	"ui_up": Vector2i.UP,
 	"ui_down": Vector2i.DOWN,
 	"ui_left": Vector2i.LEFT,
 	"ui_right": Vector2i.RIGHT,
 }
-const SOUND := preload("res://app/sound.gd")
 
 var session := Session.new(GRID)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
@@ -19,12 +19,11 @@ var segments: Array[MeshInstance3D] = []
 var food := MeshInstance3D.new()
 var score := Label.new()
 var camera := Camera3D.new()
-var _clock := 0.0
 var sound_bus = SOUND.new()
+var _clock := 0.0
 
 
 func _ready() -> void:
-	
 	add_child(sound_bus)
 	_new_session()
 
@@ -119,7 +118,8 @@ func _draw_food() -> void:
 func _center(cell: Vector2i) -> Vector3:
 	return Vector3(cell.x + 0.5, 0, cell.y + 0.5)
 
-func _new_session()->void:
+
+func _new_session() -> void:
 	session = Session.new(GRID)
 	session.bonk.connect(sound_bus.play_bonk)
 	session.eat.connect(sound_bus.play_eat)
