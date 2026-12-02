@@ -38,5 +38,6 @@ func play_eat() -> void:
 func play_powerup() -> void:
 	powerup_player.play()
 
+
 func play_background() -> void:
 	background_player.play()
