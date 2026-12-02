@@ -5,15 +5,16 @@ it to learn where your project is headed. Replace each _italic prompt_.
 
 ## Target
 
-The creature is a pool shark that eats pool toys like beach balls, and it lives in the pool. Playing this game should feel silly.
+The creature is a pool shark that eats pool toys like beach balls, and it lives
+in the pool. Playing this game should feel silly.
 
 ## Menu choices
 
 Two items from two different groups (see the D4 guide's "The menu" tab).
 
-| Item   | Group   | Done when (in your words)       |
-| ------ | ------- | ------------------------------- |
-| Powerups | Systems | _what you will be able to show_ |
+| Item          | Group   | Done when (in your words)       |
+| ------------- | ------- | ------------------------------- |
+| Powerups      | Systems | _what you will be able to show_ |
 | Sound as Code | Content | _what you will be able to show_ |
 
 ## Words we use
@@ -21,14 +22,14 @@ Two items from two different groups (see the D4 guide's "The menu" tab).
 Each word your project uses, what it means, and where it lives in code. A few
 are already here from the starter; keep them accurate as you change things.
 
-| Word      | Meaning                                                                               | In code                                        |
-| --------- | ------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| cell      | one square of the grid                                                                | `Vector2i`                                     |
-| session   | one run at the game, from the first tick until it ends; owns the board and the dragon | `Session` in `core/session.gd`                 |
-| tick      | one step of the rules; the dragon moves one cell                                      | `Session.tick()`, `Dragon.tick()`              |
-| tile kind | what a cell is made of, such as `floor` or `wall`                                     | `Board.TILES`, `TILES` in `tools/build_art.py` |
-| piece     | one model in the kit: head, straight, turn, tail                                      | `Kit.Piece`, `PIECES` in `tools/build_art.py`  |
-| beach ball    | food the pool shark eats to get bigger                                                                             | `build_food()` in `tools/build_art.py`                                        |
+| Word       | Meaning                                                                               | In code                                        |
+| ---------- | ------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| cell       | one square of the grid                                                                | `Vector2i`                                     |
+| session    | one run at the game, from the first tick until it ends; owns the board and the dragon | `Session` in `core/session.gd`                 |
+| tick       | one step of the rules; the dragon moves one cell                                      | `Session.tick()`, `Dragon.tick()`              |
+| tile kind  | what a cell is made of, such as `floor` or `wall`                                     | `Board.TILES`, `TILES` in `tools/build_art.py` |
+| piece      | one model in the kit: head, straight, turn, tail                                      | `Kit.Piece`, `PIECES` in `tools/build_art.py`  |
+| beach ball | food the pool shark eats to get bigger                                                | `build_food()` in `tools/build_art.py`         |
 
 ## Where things live
 
