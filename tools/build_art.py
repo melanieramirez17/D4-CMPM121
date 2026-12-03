@@ -208,6 +208,29 @@ def build_food(bm):
         .....
     """])
 
+def build_shield(bm):
+    voxels(bm, ["""
+        fuuf
+        u..u
+        u..u
+        fuuf
+    """])
+
+def build_point_multiplier(bm):
+    voxels(bm, ["""
+        .rr.
+        rrrr
+        rrrr
+        .rr.
+    """])
+
+def build_speed(bm):
+    voxels(bm, ["""
+            .BB.
+            BBBB
+            BBBB
+            .BB.
+        """])
 
 def build_floor(bm):
     voxels(bm, ["""
@@ -239,6 +262,9 @@ TILES = {  # one entry per kind in core/board.gd's TILES; a new kind is one buil
 }
 COLLECTABLE = {
     "food": build_food,
+    "shield": build_shield,
+    "point_multiplier": build_point_multiplier,
+    "speed": build_speed
 }
 
 

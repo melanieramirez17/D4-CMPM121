@@ -17,6 +17,7 @@ var session := Session.new(GRID)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
 var food := MeshInstance3D.new()
+var powerup := MeshInstance3D.new()
 var score := Label.new()
 var camera := Camera3D.new()
 var sound_bus = SOUND.new()
@@ -32,6 +33,8 @@ func _ready() -> void:
 
 	food.mesh = meshes["food"]
 	add_child(food)
+	add_child(powerup)
+	powerup.visible = false
 
 	var hud := CanvasLayer.new()
 	add_child(hud)
@@ -40,6 +43,7 @@ func _ready() -> void:
 	score.add_theme_font_size_override("font_size", 28)
 	_draw_dragon()
 	_draw_food()
+	_draw_powerup()
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
@@ -49,6 +53,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_new_session()
 			_draw_dragon()
 			_draw_food()
+			_draw_powerup()
 			return
 
 	if session.game_over:
@@ -61,12 +66,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	var interval := TICK_SECONDS * session.tick_scale()
 	_clock += delta
-	while _clock >= TICK_SECONDS:
-		_clock -= TICK_SECONDS
+	while _clock >= interval:
+		_clock -= interval
 		session.tick()
 		_draw_dragon()
 		_draw_food()
+		_draw_powerup()
 	_follow(delta)
 
 
@@ -113,6 +120,14 @@ func _draw_food() -> void:
 		score.text = "Use the arrow keys to start"
 	else:
 		score.text = "Score: %d" % session.score
+
+
+func _draw_powerup() -> void:
+	powerup.visible = session.powerup != null
+	if session.powerup != null:
+		if powerup.visible == true:
+			powerup.mesh = meshes[session.powerup.kind()]
+			powerup.position = _center(session.powerup.position)
 
 
 func _center(cell: Vector2i) -> Vector3:

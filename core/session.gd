@@ -15,6 +15,10 @@ var score := 0
 var random := RandomNumberGenerator.new()
 var started := false
 var game_over := false
+var powerup: Powerup = null
+var ate_this_tick := false
+var powerup_types: Array = [Shield, PointMultiplier, Speed]
+var active_powerup: Array[Powerup] = []
 
 
 func _init(grid_size: Vector2i) -> void:
@@ -28,7 +32,11 @@ func _init(grid_size: Vector2i) -> void:
 func food_spawn() -> void:
 	var cells_free: Array[Vector2i] = []
 	for cell in board.tiles:
-		if not board.is_solid(cell) and cell not in dragon.body:
+		if (
+			not board.is_solid(cell)
+			and cell not in dragon.body
+			and (powerup == null or cell != powerup.position)
+		):
 			cells_free.append(cell)
 
 	if cells_free.is_empty():
@@ -37,11 +45,38 @@ func food_spawn() -> void:
 	food = cells_free[random.randi_range(0, cells_free.size() - 1)]
 
 
+func powerup_spawn() -> void:
+	var cells_free: Array[Vector2i] = []
+	for cell in board.tiles:
+		if not board.is_solid(cell) and cell not in dragon.body and cell != food:
+			cells_free.append(cell)
+
+	if cells_free.is_empty() or powerup_types.is_empty():
+		powerup = null
+		return
+	var candidate: Powerup = powerup_types[random.randi_range(0, powerup_types.size() - 1)].new()
+	if not candidate.can_spawn(self):
+		return
+	candidate.position = cells_free[random.randi_range(0, cells_free.size() - 1)]
+	powerup = candidate
+
+
 func turn(direction: Vector2i) -> void:
 	if game_over:
 		return
 	started = true
 	dragon.turn(direction)
+
+
+func register_powerup(type) -> void:
+	powerup_types.append(type)
+
+
+func tick_scale() -> float:
+	var scale := 1.0
+	for p in active_powerup:
+		scale *= p.scale_tick()
+	return scale
 
 
 ## One step of the rules. TODO for D4: food, growth, and collisions with the dragon's
@@ -53,16 +88,41 @@ func tick() -> void:
 
 	var prev_body := dragon.body.duplicate()
 	var last_tail: Vector2i = dragon.body.back()
+	ate_this_tick = false
 	dragon.tick()
 	var head: Vector2i = dragon.body[0]
 	if board.is_solid(head) or head in dragon.body.slice(1):
-		bonk.emit()
-		game_over = true
-		dragon.body = prev_body
-		return
+		var saved := false
+		for p in active_powerup:
+			if p.stop_crash(self) == true:
+				saved = true
+				break
+		if saved:
+			dragon.body = prev_body
+		else:
+			bonk.emit()
+			game_over = true
+			dragon.body = prev_body
+			return
 
 	if dragon.body[0] == food:
 		dragon.body.append(last_tail)
 		score += 1
+		ate_this_tick = true
 		eat.emit()
 		food_spawn()
+		if powerup == null and random.randf() < 0.3:
+			powerup_spawn()
+
+	if powerup != null and head == powerup.position:
+		powerup.ticks_remaining = powerup.duration()
+		active_powerup.append(powerup)
+		powerup = null
+
+	var remaining: Array[Powerup] = []
+	for p in active_powerup:
+		p.apply(self)
+		p.ticks_remaining -= 1
+		if p.ticks_remaining > 0:
+			remaining.append(p)
+	active_powerup = remaining
