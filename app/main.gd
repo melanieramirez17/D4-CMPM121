@@ -119,7 +119,13 @@ func _draw_food() -> void:
 	elif not session.started:
 		score.text = "Use the arrow keys to start"
 	else:
-		score.text = "Score: %d" % session.score
+		var powerup_names: Array[String] = []
+		for p in session.active_powerup:
+			powerup_names.append(p.kind().capitalize())  #active powerups
+		var text := "Score: %d" % session.score  # regular score
+		if not powerup_names.is_empty():  # if there are powerups active
+			text += " | Active: " + ", ".join(powerup_names)
+		score.text = text
 
 
 func _draw_powerup() -> void:
