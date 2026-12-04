@@ -218,10 +218,20 @@ def build_shield(bm):
 
 def build_point_multiplier(bm):
     voxels(bm, ["""
-        .rr.
-        rrrr
-        rrrr
-        .rr.
+        ....
+        ....
+        rB..
+        Br..
+    """, """
+        ..fy
+        ..yf
+        Br..
+        rB..
+    """, """
+        ..yf
+        ..fy
+        ....
+        ....
     """])
 
 def build_speed(bm):
