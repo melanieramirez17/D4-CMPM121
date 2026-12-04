@@ -15,7 +15,7 @@ Two items from two different groups (see the D4 guide's "The menu" tab).
 | Item          | Group   | Done when (in your words)       |
 | ------------- | ------- | ------------------------------- |
 | Powerups      | Systems | _what you will be able to show_ |
-| Sound as Code | Content | _what you will be able to show_ |
+| Sound as Code | Content | Sound plays when the player eats food, dies, or picks up a powerup. |
 
 ## Words we use
 
@@ -30,6 +30,7 @@ are already here from the starter; keep them accurate as you change things.
 | tile kind  | what a cell is made of, such as `floor` or `wall`                                     | `Board.TILES`, `TILES` in `tools/build_art.py` |
 | piece      | one model in the kit: head, straight, turn, tail                                      | `Kit.Piece`, `PIECES` in `tools/build_art.py`  |
 | beach ball | food the pool shark eats to get bigger                                                | `build_food()` in `tools/build_art.py`         |
+| sound | all the sound assets in the game | `sounds/` folder holds all the assets `app/sound.gd` holds the code for loading and playing the sounds |
 
 ## Where things live
 
