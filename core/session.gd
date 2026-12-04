@@ -6,6 +6,7 @@ extends RefCounted
 
 signal bonk
 signal eat
+signal getPowerup
 signal background
 var board: Board
 var dragon: Dragon
@@ -115,6 +116,7 @@ func tick() -> void:
 			powerup_spawn()
 
 	if powerup != null and head == powerup.position:
+		getPowerup.emit()
 		powerup.ticks_remaining = powerup.duration()
 		active_powerup.append(powerup)
 		powerup = null
