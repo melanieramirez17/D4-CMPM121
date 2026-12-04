@@ -40,4 +40,8 @@ func play_powerup() -> void:
 
 
 func play_background() -> void:
+	background_player.finished.connect((_on_bg_music_finished))
+	background_player.play()
+
+func _on_bg_music_finished() -> void:
 	background_player.play()
