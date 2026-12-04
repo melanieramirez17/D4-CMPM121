@@ -138,6 +138,6 @@ func _new_session() -> void:
 	session = Session.new(GRID)
 	session.bonk.connect(sound_bus.play_bonk)
 	session.eat.connect(sound_bus.play_eat)
-	session.getPowerup.connect(sound_bus.play_powerup)
+	session.get_powerup.connect(sound_bus.play_powerup)
 	session.background.connect(sound_bus.play_background)
 	sound_bus.play_background()
