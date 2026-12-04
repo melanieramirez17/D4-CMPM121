@@ -226,11 +226,15 @@ def build_point_multiplier(bm):
 
 def build_speed(bm):
     voxels(bm, ["""
-            .BB.
-            BBBB
-            BBBB
-            .BB.
-        """])
+            fbbf
+            fbbf
+            ffff
+            f..f
+        ""","""
+        .bb.
+        .bb.
+        ....
+        .... """])
 
 def build_floor(bm):
     voxels(bm, ["""
