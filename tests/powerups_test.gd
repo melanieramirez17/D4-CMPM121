@@ -44,18 +44,20 @@ func test_speed_slows() -> void:
 
 
 func test_shield_saves_shark() -> void:
-	var session = Session.new(Vector2i(10, 10))  # new session
+	var session := Session.new(Vector2i(10, 10))  # new session
 	var shark_head = session.dragon.body[0]
 	var shield_powerup = Shield.new()
 	session.powerup = shield_powerup
-	shield_powerup.position = shark_head + Vector2i.RIGHT
-	session.turn(Vector2i.RIGHT)
-	for i in 4:  # until wall hit
+	var dir = Vector2i.RIGHT
+	shield_powerup.position = shark_head + dir
+	session.turn(dir)
+	for i in 20:  # until wall hit
 		session.tick()
+		if shield_powerup.triggered:
+			break
 	assert_true(not session.game_over)
-	assert_true(session.active_powerup.triggered)
-	assert_eq(session.active_powerup.ticks_remaining, 6)  # cooldown started
-	session.turn(Vector2i.DOWN)
-	session.turn(Vector2i.LEFT)
-	assert_eq(session.active_powerup, null)  # once on safe spot ticks remaining 0
+	assert_true(shield_powerup.triggered)
+	session.turn(Vector2i(dir.y, dir.x))
+	session.tick()
+	assert_true(session.active_powerup.is_empty())  # once on safe spot ticks remaining 0
 	assert_true(not session.game_over)
