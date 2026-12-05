@@ -61,3 +61,29 @@ func test_shield_saves_shark() -> void:
 	session.tick()
 	assert_true(session.active_powerup.is_empty())  # once on safe spot ticks remaining 0
 	assert_true(not session.game_over)
+
+
+func test_fourth_powerup() -> void:
+	var session := Session.new(Vector2i(10, 10))
+	session.powerup_types.clear()
+	session.register_powerup(BonusPowerup)
+	session.powerup_spawn()
+	assert_true(session.powerup != null)
+	assert_true(session.powerup.kind() == "bonus")
+	session.powerup.position = session.dragon.body[0] + Vector2i.RIGHT
+	session.turn(Vector2i.RIGHT)
+	session.tick()
+	assert_true(session.score == 10)
+
+
+class BonusPowerup:
+	extends Powerup
+
+	func kind() -> String:
+		return "bonus"
+
+	func duration() -> int:
+		return 10
+
+	func apply(session: Session) -> void:
+		session.score += 10
