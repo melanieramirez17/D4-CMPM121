@@ -1,11 +1,15 @@
 # Pool Shark
 
 A voxel shark in a pool, snake rules: Godot and Blender, driven from text, with
-the same task habits as D3. The shark moves, turns, collides with itself and walls, and can pickup food and powerups.
+the same task habits as D3. The shark moves, turns, collides with itself and
+walls, and can pickup food and powerups.
 
 ## How to Play
 
-Use the arrow keys to move around the pool. Eat beach balls to get longer and increase your score. Powerups will appear in the form of other pool toys and give you useful buffs like doubling the points you get, giving you temporary invincibility, and slowing you down. 
+Use the arrow keys to move around the pool. Eat beach balls to get longer and
+increase your score. Powerups will appear in the form of other pool toys and
+give you useful buffs like doubling the points you get, giving you temporary
+invincibility, and slowing you down.
 
 [Play Here](https://melanieramirez17.github.io/D4-CMPM121/)
 
