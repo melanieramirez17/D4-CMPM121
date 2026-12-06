@@ -34,7 +34,7 @@ are already here from the starter; keep them accurate as you change things.
 The rules of the game are implemented in `core/session.gd` specifically in the
 tick function. That function checks each tick if there has been any food or
 powerups consumed or blocks hit and applies any effects accordingly.
-`core/main.gd` is what draws everything but session is what spawns food and
+`app/main.gd` is what draws everything but session is what spawns food and
 powerups. Events like the game ending are setup in the session file but because
 main uses sessions as an object, main is the file that executes events.
 
@@ -52,7 +52,7 @@ tile kind will show up in the game!
 
 | Pattern            | What it helped with                                                                                                                                                                                                                                 |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Observers          | We used this pattern to send signals from `core/session.gd` to `core/main.gd` to play sounds when certain events happened.                                                                                                                          |
+| Observers          | We used this pattern to send signals from `core/session.gd` to `app/main.gd` to play sounds when certain events happened.                                                                                                                          |
 | Open/Closed        | This was used to make it so code did not have to be rewritten when adding new types of an object like tiles or powerups                                                                                                                             |
 | Data Driven Design | This was used to create our powerups. Now, when a new powerup needs to be added you simply create a file extending the powerup class, give it it's unique characteristics, but everything else is already programmed in i.e spawning and collection |
 
@@ -65,7 +65,7 @@ easy.
   duplicate code and refused bequests
 - **The practice:** We made a class for powerups and each type of powerup can be
   unique and do different things.
-- _**The mechanism:** Godot uses resources to make templates of types of
+- **The mechanism:** Godot uses resources to make templates of types of
   objects. Then you can create different versions of that resource, they don't
   touch each other but they behave similarly with their own unique attributes.
 
@@ -77,4 +77,4 @@ on one.
 
 | Claim                             | Source (link)                                                                                  | How we checked it                                                          |
 | --------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| You can send signals across files | [Godot Signals](https://docs.godotengine.org/en/4.7/getting_started/step_by_step/signals.html) | Signals emit from `core/session.gd` and are listened for by `core/main.gd` |
+| You can send signals across files | [Godot Signals](https://docs.godotengine.org/en/4.7/getting_started/step_by_step/signals.html) | Signals emit from `core/session.gd` and are listened for by `app/main.gd` |
